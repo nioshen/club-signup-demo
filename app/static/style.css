@@ -1,0 +1,8 @@
+body { background: #f7f6f2; }
+h1 { color: #075b5a; }
+.card { border-color: #d5dedc; }
+
+/* 第 11 週：活動海報 */
+.poster { height: 180px; object-fit: cover; }
+.poster-empty { height: 180px; display: flex; align-items: center; justify-content: center;
+                background: #eef2f1; color: #8a9a97; }
