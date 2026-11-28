@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>報名完成｜{{ app_name }}</title>
+  <link href="/static/vendor/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4" style="max-width: 720px">
+  <div class="alert alert-success">
+    <h1 class="h4">報名完成</h1>
+    {{ name }} 已報名「{{ event.title }}」（報名編號 {{ rid }}）。
+  </div>
+  <p class="text-muted">這一頁是用 GET 打開的：按 F5 重新整理不會再送一次報名（PRG 的好處）。</p>
+  <a class="btn btn-outline-primary" href="/">回活動列表</a>
+</div>
+</body>
+</html>

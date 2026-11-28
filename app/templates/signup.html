@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>報名：{{ event.title }}｜{{ app_name }}</title>
+  <link href="/static/vendor/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4" style="max-width: 720px">
+  <p><a href="/">← 回活動列表</a></p>
+  <h1 class="h3">報名：{{ event.title }}</h1>
+  <p class="text-muted">{{ event.date }}｜{{ event.location }}｜已報名 {{ event.registered }} / {{ event.capacity }}</p>
+  {% if event.poster_url %}<img src="{{ event.poster_url }}" alt="{{ event.title }} 海報" class="img-fluid rounded mb-3" style="max-height: 240px">{% endif %}
+
+  {% if demo == "novalidate" %}
+  <div class="alert alert-warning">示範模式：已關掉瀏覽器的檢查（novalidate），送出後由<strong>後端</strong>檢查。</div>
+  {% endif %}
+  {% if errors._form %}<div class="alert alert-danger">{{ errors._form }}</div>{% endif %}
+
+  {% if full %}
+  <div class="alert alert-secondary">活動已額滿，無法報名。</div>
+  {% else %}
+  <!-- 傳統表單：action＝送去哪、method＝用什麼方法；沒有檔案，所以用預設的 urlencoded -->
+  <form action="/events/{{ event.id }}/signup" method="post" class="card p-4" {% if demo == "novalidate" %}novalidate{% endif %}>
+    <input type="hidden" name="demo" value="{{ demo }}">
+
+    <div class="mb-3">
+      <!-- label 的 for 對到 input 的 id：點文字也能把游標移進輸入框，螢幕報讀器也唸得出來 -->
+      <label for="student_id" class="form-label">學號 <span class="text-danger">*</span></label>
+      <input id="student_id" name="student_id" class="form-control {% if errors.student_id %}is-invalid{% endif %}"
+             value="{{ values.student_id or '' }}" required pattern="\d{9}" maxlength="9"
+             inputmode="numeric" autocomplete="off" aria-describedby="student_id_help">
+      {% if not errors.student_id %}<div id="student_id_help" class="form-text">9 碼數字，例如 112000123</div>{% endif %}
+      {% if errors.student_id %}<div class="invalid-feedback">{{ errors.student_id }}</div>{% endif %}
+    </div>
+
+    <div class="mb-3">
+      <label for="name" class="form-label">姓名 <span class="text-danger">*</span></label>
+      <input id="name" name="name" class="form-control {% if errors.name %}is-invalid{% endif %}"
+             value="{{ values.name or '' }}" required maxlength="20" autocomplete="name">
+      {% if errors.name %}<div class="invalid-feedback">{{ errors.name }}</div>{% endif %}
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email（選填）</label>
+      <input id="email" name="email" type="email" class="form-control {% if errors.email %}is-invalid{% endif %}"
+             value="{{ values.email or '' }}" maxlength="100" autocomplete="email">
+      {% if errors.email %}<div class="invalid-feedback">{{ errors.email }}</div>{% endif %}
+    </div>
+
+    <div class="mb-3">
+      <label for="note" class="form-label">備註（選填）</label>
+      <textarea id="note" name="note" rows="2" maxlength="200"
+                class="form-control {% if errors.note %}is-invalid{% endif %}">{{ values.note or '' }}</textarea>
+      {% if errors.note %}<div class="invalid-feedback">{{ errors.note }}</div>{% endif %}
+    </div>
+
+    <div class="form-check mb-3">
+      <input id="agree" name="agree" type="checkbox" class="form-check-input {% if errors.agree %}is-invalid{% endif %}"
+             {% if values.agree %}checked{% endif %} required>
+      <label for="agree" class="form-check-label">我同意社團只把資料用在本次活動聯絡</label>
+      {% if errors.agree %}<div class="invalid-feedback">{{ errors.agree }}</div>{% endif %}
+    </div>
+
+    <button class="btn btn-success">送出報名</button>
+  </form>
+  {% endif %}
+  <p class="text-muted mt-3 small">第 11 週範例：傳統 HTML 表單（不用 JavaScript）＋ FastAPI Form()＋PRG。
+    <a href="?demo=novalidate">關掉瀏覽器檢查試試看</a></p>
+</div>
+</body>
+</html>
